@@ -17,7 +17,7 @@ Codename:	stretch`
 $databases['default']['default'] = array (
       'database' => 'reportaciudad',
       'username' => 'reportaciudad',
-      'password' => 'test4321',
+      'password' => '<passwd>',
       'host' => 'localhost',
       'port' => '',
       'driver' => 'mysql',
