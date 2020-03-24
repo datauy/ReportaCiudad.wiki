@@ -13,8 +13,7 @@ Codename:	stretch`
 5. cd ReportaCiudad/
 6. mv default.settings.php settings.php
 7. Modificar archivo de configuración con datos de la base:
-	* ```php
-$databases['default']['default'] = array (
+	* ```php $databases['default']['default'] = array (
       'database' => 'reportaciudad',
       'username' => 'reportaciudad',
       'password' => 'test4321',
@@ -22,7 +21,7 @@ $databases['default']['default'] = array (
       'port' => '',
       'driver' => 'mysql',
       'prefix' => '',
-    );
+    );```
 8. Crear base de datos
 	* `create user 'reportaciudad' @'localhost' identified by '<password>';`
 	* `create database reportaciudad;`
