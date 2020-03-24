@@ -47,14 +47,13 @@ Fortunately, there is another handy way to run registry rebuild. This way doesn�
 
     Download registry rebuild from Registry Rebuild into your modules folder and untar it
     On the command line, cd to the registry_rebuild folder. In that folder, you will see a file called registry_rebuild.php
-    We want to run that directly using PHP, so run the following command:
-
-php registry_rebuild.php
-
-Once it has finished, the registry table will be rebuilt and will contain the new path for your class. You can now go about your Drupal business without the fatal error. Happy days.
+    We want to run that directly using PHP, so run the following command:  `php registry_rebuild.php`  
+Once it has finished, the registry table will be rebuilt and will contain the new path for your class. You can now go about your Drupal business without the fatal error
 
 * hacer actualización del core:
   - `drush pm-update drupal`
   - `drush cc all`
 * realizar una limpieza de cachés:
 `drush cc drush`
+
+Y Listo!!!
