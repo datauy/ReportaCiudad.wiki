@@ -12,8 +12,9 @@ Codename:	stretch`
 4. cp default/default.settings.php ReportaCiudad/
 5. cd ReportaCiudad/
 6. mv default.settings.php settings.php
-7. Modificar archivo de configuración con datos de la base:
-	* ```php $databases['default']['default'] = array (
+7. Modificar archivo de configuración con datos de la base:  
+```php 
+$databases['default']['default'] = array (
       'database' => 'reportaciudad',
       'username' => 'reportaciudad',
       'password' => 'test4321',
@@ -21,7 +22,8 @@ Codename:	stretch`
       'port' => '',
       'driver' => 'mysql',
       'prefix' => '',
-    );```
+    );
+```
 8. Crear base de datos
 	* `create user 'reportaciudad' @'localhost' identified by '<password>';`
 	* `create database reportaciudad;`
@@ -31,4 +33,28 @@ Codename:	stretch`
 9. Cargar dump de base:
 	* `cd backups/`
 	* `gunzip ReportaCiudad-2019-07-08\:-0311.mysql.gz`
-	* `mysql -u reportaciudad -p reportaciudad < ReportaCiudad-2019-07-08\:-0311.mysql`
+	* `mysql -u reportaciudad -p reportaciudad < ReportaCiudad-2019-07-08\:-0311.mysql`  
+Como se actualiza el core respecto a la versión instalada deberán realizarse procedimientos adicionales:
+
+* Instalar drush (tener composer instalado y requisitos de drush 8)
+  - `wget https://github.com/drush-ops/drush/releases/download/8.0.1/drush.phar`
+  - `chmod +x drush.phar`
+  - `sudo mv drush.phar /usr/local/bin/drush`
+* Realizar rebuild del registro:
+  - Installing and running Registry Rebuild without Drush or Drupal  
+Fortunately, there is another handy way to run registry rebuild. This way doesn’t require a full Drupal bootstrap, so will run without the pesky fatal error.  
+  Steps:
+
+    Download registry rebuild from Registry Rebuild into your modules folder and untar it
+    On the command line, cd to the registry_rebuild folder. In that folder, you will see a file called registry_rebuild.php
+    We want to run that directly using PHP, so run the following command:
+
+php registry_rebuild.php
+
+Once it has finished, the registry table will be rebuilt and will contain the new path for your class. You can now go about your Drupal business without the fatal error. Happy days.
+
+* hacer actualización del core:
+  - `drush pm-update drupal`
+  - `drush cc all`
+* realizar una limpieza de cachés:
+`drush cc drush`
