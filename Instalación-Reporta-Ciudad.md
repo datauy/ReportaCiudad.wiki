@@ -33,7 +33,12 @@ $databases['default']['default'] = array (
 9. Cargar dump de base:
 	* `cd backups/`
 	* `gunzip ReportaCiudad-2019-07-08\:-0311.mysql.gz`
-	* `mysql -u reportaciudad -p reportaciudad < ReportaCiudad-2019-07-08\:-0311.mysql`  
+	* `mysql -u reportaciudad -p reportaciudad < ReportaCiudad-2019-07-08\:-0311.mysql`
+10. Crear usuarios del sistema:
+  * Usuario anónimo: `insert into users ()`
+  * admin:
+    - Generar pass para admin: `./scripts/password-hash.sh <pass>`
+    - `INSERT INTO `users` (`uid`, `name`, `pass`, `mail`, `theme`, `signature`, `signature_format`, `created`, `access`, `login`, `status`, `timezone`, `language`, `picture`, `init`, `data`) VALUES ('1', 'admin', '<pass>', '<mail>', '', '', NULL, '0', '1', '1', '1', NULL, '', '0', 'admin', NULL);`  
 Como se actualiza el core respecto a la versión instalada deberán realizarse procedimientos adicionales:
 
 * Instalar drush (tener composer instalado y requisitos de drush 8)
