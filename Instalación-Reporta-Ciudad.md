@@ -38,7 +38,11 @@ $databases['default']['default'] = array (
   * Usuario anónimo: `insert into users ()`
   * admin:
     - Generar pass para admin: `./scripts/password-hash.sh <pass>`
-    - `INSERT INTO `users` (`uid`, `name`, `pass`, `mail`, `theme`, `signature`, `signature_format`, `created`, `access`, `login`, `status`, `timezone`, `language`, `picture`, `init`, `data`) VALUES ('1', 'admin', '<pass>', '<mail>', '', '', NULL, '0', '1', '1', '1', NULL, '', '0', 'admin', NULL);`  
+    - `INSERT INTO `users` (`uid`, `name`, `pass`, `mail`, `theme`, `signature`, `signature_format`, `created`, `access`, `login`, `status`, `timezone`, `language`, `picture`, `init`, `data`) VALUES ('1', 'admin', '<pass>', '<mail>', '', '', NULL, '0', '1', '1', '1', NULL, '', '0', 'admin', NULL);` 
+11. Crear carpeta de archivos en directorio ReportaCiudad:
+  * `mkdir files`
+  * `sudo chown datauy:www-data files`
+  * `sudo chmod g+w files`  
 Como se actualiza el core respecto a la versión instalada deberán realizarse procedimientos adicionales:
 
 * Instalar drush (tener composer instalado y requisitos de drush 8)
