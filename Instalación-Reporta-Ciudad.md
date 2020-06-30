@@ -54,7 +54,7 @@ Como se actualiza el core respecto a la versión instalada deberán realizarse p
 Fortunately, there is another handy way to run registry rebuild. This way doesn’t require a full Drupal bootstrap, so will run without the pesky fatal error.  
   Steps:
 
-    Download registry rebuild from Registry Rebuild into your modules folder and untar it
+    Download registry rebuild from Registry Rebuild into your modules folder and untar it (https://www.drupal.org/project/registry_rebuild)
     On the command line, cd to the registry_rebuild folder. In that folder, you will see a file called registry_rebuild.php
     We want to run that directly using PHP, so run the following command:  `php registry_rebuild.php`  
 Once it has finished, the registry table will be rebuilt and will contain the new path for your class. You can now go about your Drupal business without the fatal error
